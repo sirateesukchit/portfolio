@@ -369,6 +369,43 @@
     .italics {
       font-style: italic;
     }
+
+    @media (max-width: 760px) {
+      .navbar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 18px;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 6px 2px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 12px 10px;
+      }
+
+      .nav-links {
+        gap: 4px 14px;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
 <body>
