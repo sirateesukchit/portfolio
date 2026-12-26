@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ตัวอย่างแถบเมนู</title>
+  <link rel="stylesheet" href="style.css">
+  <style>/* รีเซ็ตขอบเริ่มต้นของหน้าเว็บให้ชิดขอบสนิท */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+/* ตกแต่งแถบเมนูหลัก */
+.navbar {
+  display: flex;                  /* จัดเรียงองค์ประกอบข้างในเป็นแนวนอน */
+  justify-content: space-between; /* ดันโลโก้ไปซ้ายสุด และเมนูไปขวาสุด */
+  align-items: center;            /* จัดให้อยู่กึ่งกลางในแนวตั้ง */
+  background:linear-gradient(90deg, #00a19c, #111111);         /* สีพื้นหลังแถบเมนู */
+  padding: 15px 30px;             /* ระยะห่างขอบบน-ล่าง 15px, ซ้าย-ขวา 30px */
+  
+  /* คำสั่งทำให้แถบเมนูติดขอบบนตลอดเวลาแม้เลื่อนหน้าจอ */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ตกแต่งโลโก้ */
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* จัดกลุ่มรายการเมนู */
+.nav-links {
+  list-style: none; /* เอาจุดไข่ปลาหน้าลิสต์ออก */
+  display: flex;    /* เรียงลิงก์เมนูต่อกันเป็นแนวนอน */
+  gap: 25px;        /* ระยะห่างระหว่างแต่ละเมนู */
+}
+
+/* ตกแต่งตัวอักษรลิงก์ */
+.nav-links a {
+  color: white;
+  text-decoration: none; /* เอาเส้นใต้ลิงก์ออก */
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+/* เปลี่ยนสีเมื่อเอาเมาส์ไปชี้ */
+.nav-links a:hover {
+  color: #ff9800;
+}
+</style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">MyBrand</div>
+    <ul class="nav-links">
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="#about">เกี่ยวกับเรา</a></li>
+      <li><a href="#services">บริการ</a></li>
+      <li><a href="#contact">ติดต่อเรา</a></li>
+    </ul>
+  </nav>
+
+  <!-- เนื้อหาอื่นๆ ของเว็บ -->
+  <div style="height: 1500px; padding: 20px; background-color: #ffffff;">
+    <h1>เนื้อหาเว็บไซต์</h1>
+    <p>ลองเลื่อนหน้าจอลงเพื่อดูแถบเมนูที่ติดอยู่ด้านบน</p>
+    <p style="margin-top: 12px;"><a href="index.html" style="color: #ff9800; font-weight: bold;">เปิดหน้าแรกตัวอย่าง (index.html)</a></p>
+  </div>
+
+</body>
+</html>
