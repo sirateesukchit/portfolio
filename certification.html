@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#10182d">
-    <title>About Me - Siratee Sukchit</title>
+    <title>Certificates - Siratee Sukchit</title>
     <style>
         /* รีเซ็ตขอบเริ่มต้นของหน้าเว็บ */
         * {
@@ -32,231 +32,9 @@
 
         }
 
-        .browser-window {
-            width: min(1210px, 100%);
-            min-height: calc(100vh - 64px);
-            margin: 0 auto;
-            overflow: hidden;
-            border: 1px solid rgba(180, 196, 220, 0.28);
-            border-radius: 14px;
-            background: rgba(15, 24, 43, 0.88);
-            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-        }
-
-        .browser-bar {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            height: 36px;
-            padding: 0 15px;
-            border-bottom: 1px solid rgba(180, 196, 220, 0.14);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .browser-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #ef625c;
-        }
-
-        .browser-dot:nth-child(2) {
-            background: #f4bd4f;
-        }
-
-        .browser-dot:nth-child(3) {
-            background: #54c46a;
-        }
-
-        .address-bar {
-            width: min(500px, 55%);
-            height: 15px;
-            margin: 0 auto;
-            border-radius: 5px;
-            background: rgba(255, 255, 255, 0.14);
-        }
-
         main {
             width: min(1050px, calc(100% - 48px));
             margin: 30px auto 34px;
-        }
-
-        .page-heading {
-            margin-bottom: 28px;
-            text-align: center;
-        }
-
-        .page-heading h1 {
-            margin: 0;
-            font-size: clamp(32px, 5vw, 42px);
-            line-height: 1.2;
-        }
-
-        .page-heading p {
-            margin: 5px 0 0;
-            color: #aeb9ca;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.72fr);
-            gap: 24px;
-            align-items: start;
-        }
-
-        .profile-card,
-        .info-card {
-            border: 1px solid rgba(169, 190, 220, 0.2);
-            border-radius: 12px;
-            background: linear-gradient(145deg, rgba(37, 52, 73, 0.9), rgba(27, 40, 60, 0.94));
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
-        }
-
-        .profile-card {
-            padding: 20px;
-            animation: profile-slide-in 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-        }
-
-        .profile-photo {
-            display: block;
-            width: 100%;
-            aspect-ratio: 1 / 0.96;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 9px;
-            object-fit: cover;
-        }
-
-        .profile-card h2 {
-            margin: 15px 0 0;
-            font-size: 20px;
-            line-height: 1.35;
-        }
-
-        .profile-role {
-            margin: 4px 0 17px;
-            color: #aeb9ca;
-            font-size: 14px;
-        }
-
-        .profile-facts {
-            display: grid;
-            gap: 8px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            color: #d3dae5;
-            font-size: 14px;
-        }
-
-        .profile-facts li {
-            display: flex;
-            gap: 9px;
-            align-items: flex-start;
-        }
-
-        .fact-icon {
-            flex: 0 0 20px;
-            text-align: center;
-        }
-
-        .profile-link {
-            display: inline-flex;
-            margin-top: 20px;
-            padding: 8px 13px;
-            border: 1px solid rgba(190, 205, 230, 0.32);
-            border-radius: 7px;
-            color: #edf2fb;
-            font-size: 14px;
-            text-decoration: none;
-            transition: background-color 180ms ease, border-color 180ms ease;
-        }
-
-        .profile-link:hover {
-            border-color: #7ca9ec;
-            background: rgba(124, 169, 236, 0.12);
-        }
-
-        .details-column {
-            display: grid;
-            gap: 16px;
-        }
-
-        .info-card {
-            padding: 18px 20px;
-        }
-
-        .info-card h2 {
-            margin: 0 0 8px;
-            font-size: 18px;
-            line-height: 1.4;
-        }
-
-        .info-card p {
-            margin: 0;
-            color: #d1d9e5;
-        }
-
-        .tag-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .tag {
-            padding: 5px 10px;
-            border: 1px solid rgba(171, 192, 222, 0.2);
-            border-radius: 7px;
-            background: rgba(255, 255, 255, 0.045);
-            color: #dce5f2;
-            font-size: 13px;
-        }
-
-        .value-highlight {
-            padding: 13px 15px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.075);
-        }
-
-        .value-highlight strong {
-            display: block;
-            margin-bottom: 3px;
-            font-size: 15px;
-        }
-
-        .value-highlight p {
-            color: #aeb9ca;
-            font-size: 14px;
-        }
-
-        .bottom-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            padding: 2px 3px;
-        }
-
-        .bottom-row h2 {
-            margin: 0;
-            font-size: 16px;
-        }
-
-        .timeline-summary {
-            color: #cbd5e3;
-            font-size: 14px;
-        }
-
-        @keyframes profile-slide-in {
-            from {
-                opacity: 0;
-                transform: translateX(-72px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -276,26 +54,9 @@
                 padding: 16px;
             }
 
-            .browser-window {
-                min-height: calc(100vh - 32px);
-            }
-
             main {
                 width: min(560px, calc(100% - 32px));
                 margin-top: 24px;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .profile-card {
-                width: min(390px, 100%);
-                margin: 0 auto;
-            }
-
-            .profile-photo {
-                aspect-ratio: 1.1 / 1;
             }
         }
 
@@ -304,24 +65,9 @@
                 padding: 8px;
             }
 
-            .browser-window {
-                min-height: calc(100vh - 16px);
-                border-radius: 10px;
-            }
-
             main {
                 width: calc(100% - 28px);
                 margin: 22px auto;
-            }
-
-            .info-card,
-            .profile-card {
-                padding: 16px;
-            }
-
-            .bottom-row {
-                align-items: flex-start;
-                flex-direction: column;
             }
         }
 
@@ -369,10 +115,6 @@
         .boldbar {
             font-weight: 900;
             font-family: tomaha, Arial, sans-serif;
-        }
-
-        .italics {
-            font-style: italic;
         }
 
         .certificate-heading {
