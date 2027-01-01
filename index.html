@@ -4,7 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>หน้าแรก - MyBrand</title>
+  <title>sirateesukchit page</title>
+  <!-- เปิดสถานะ Loading ก่อนเบราว์เซอร์แสดงเนื้อหาหน้าเว็บ -->
+  <script>
+    document.documentElement.classList.add('is-loading');
+  </script>
   <style>
     /* รีเซ็ตขอบเริ่มต้นของหน้าเว็บ */
     * {
@@ -24,6 +28,56 @@
       line-height: 1.6;
       font-family: helvetica, Arial, sans-serif;
       user-select: none;
+    }
+
+    /* จัดหน้า Loading ให้คลุมเต็มจอ และซ่อนไว้เป็นค่าเริ่มต้น */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-content: center;
+      justify-items: center;
+      gap: 14px;
+      padding: 24px;
+      background: #10182d;
+      color: #f5f7fb;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    /* แสดงหน้า Loading เมื่อ HTML มีคลาส is-loading */
+    .is-loading .page-loader {
+      display: grid;
+    }
+
+    /* ค่อย ๆ จางหน้า Loading เมื่อโหลดเสร็จ */
+    .is-loaded .page-loader {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .page-loader__percent {
+      color: #ff9800;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .page-loader__track {
+      width: min(280px, 70vw);
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .page-loader__fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: #ff9800;
+      transition: width 0.12s linear;
     }
 
     /* แถบเมนูหลัก (รูปแบบเดียวกับ navbartest.html) */
@@ -51,6 +105,11 @@
       list-style: none;
       display: flex;
       gap: 25px;
+    }
+
+    .nav-links li:last-child {
+      border-left: 1px solid rgba(255, 255, 255, 0.55);
+      padding-left: 25px;
     }
 
     .nav-links a {
@@ -188,6 +247,10 @@
         gap: 8px 18px;
       }
 
+      .nav-links li:last-child {
+        padding-left: 18px;
+      }
+
       .nav-links a {
         display: block;
         padding: 6px 2px;
@@ -215,6 +278,10 @@
         gap: 4px 14px;
       }
 
+      .nav-links li:last-child {
+        padding-left: 14px;
+      }
+
       .nav-links a {
         font-size: 14px;
       }
@@ -228,6 +295,16 @@
 
 <body>
 
+  <!-- หน้าต่าง Loading พร้อมเปอร์เซ็นต์และแถบความคืบหน้า -->
+  <div class="page-loader" id="page-loader" role="progressbar" aria-label="กำลังโหลดหน้าเว็บ"
+    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span>กำลังโหลด</span>
+    <span class="page-loader__percent" id="loading-percent">0%</span>
+    <div class="page-loader__track" aria-hidden="true">
+      <div class="page-loader__fill" id="loading-fill"></div>
+    </div>
+  </div>
+
   <!-- แถบเมนูนำทาง -->
   <nav class="navbar">
     <a href="index.html" class="logo">Siratee Sukchit</a>
@@ -236,6 +313,7 @@
       <li><a href="about.html"><span class="boldbar">About Me</span></a></li>
       <li><a href="certification.html"><span class="boldbar">Certification</span></a></li>
       <li><a href="contact.html"><span class="boldbar">Contact Us</span></a></li>
+      <li><a href="Thesis.html"><span class="boldbar">Thesis</span></a></li>
     </ul>
   </nav>
 
@@ -247,7 +325,7 @@
       ควบคู่กับการเขียนโค้ด (HTML/CSS/Apps Script)และการผลิตสื่อ Multimedia</p>
     <div class="btn-group">
       <a href="#features" class="btn btn-primary">Key Strengths</a>
-      <a href="contact.html" class="btn btn-secondary">Contract Us</a>
+      <a href="contact.html" class="btn btn-secondary">Contact Us</a>
     </div>
   </header>
 
@@ -281,6 +359,45 @@
     <p>&copy; 2026 MyBrand - ตัวอย่างหน้าแรก</p>
   </footer>
 
+  <script>
+    // อ้างอิงส่วนที่ต้องอัปเดตระหว่างโหลด
+    const loader = document.getElementById('page-loader');
+    const percentLabel = document.getElementById('loading-percent');
+    const progressFill = document.getElementById('loading-fill');
+    let progress = 0;
+
+    // อัปเดตค่าที่แสดง ขนาดแถบ และสถานะสำหรับโปรแกรมอ่านหน้าจอ
+    function updateProgress(value) {
+      loader.setAttribute('aria-valuenow', String(value));
+      percentLabel.textContent = `${value}%`;
+      progressFill.style.width = `${value}%`;
+    }
+
+    // จำลองความคืบหน้าระหว่างรอ โดยพักไว้ที่ 90% จนกว่าโหลดจริงจะเสร็จ
+    const progressTimer = window.setInterval(() => {
+      if (progress < 90) {
+        progress = Math.min(progress + 2, 90);
+        updateProgress(progress);
+      }
+    }, 60);
+
+    // ตั้งเป็น 100% แล้วซ่อนหน้า Loading
+    function finishLoading() {
+      window.clearInterval(progressTimer);
+      updateProgress(100);
+      document.documentElement.classList.add('is-loaded');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('is-loading', 'is-loaded');
+      }, 300);
+    }
+
+    // รองรับกรณีหน้าโหลดเสร็จก่อนสคริปต์เริ่มทำงาน
+    if (document.readyState === 'complete') {
+      finishLoading();
+    } else {
+      window.addEventListener('load', finishLoading, { once: true });
+    }
+  </script>
 </body>
 
 </html>
